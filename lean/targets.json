@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-181617-F711-InfinitelyManyPrimesHaveUniqueTotientDivisibilityIndex",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "85b552746f8a0502421b51b094b319abeec8c87ac9ffdc091bbc1132633c43f5",
+      "source": {
+        "revision": "6851369815748087f030b698a979602af9a2bceb",
+        "path": "README.md",
+        "sha256": "f981c425825af649a4c3c7509f1f6d095c3c31f04b61694fcc5e703340ec7c6a",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Printed p. 91, Section 9 (Miscellaneous Problems). Third question in the totient paragraph following the definition of the two minima.",
+        "prior_credit": "David Turturean’s fixed September 2026 manuscript gives an affirmative result under Dickson’s conjecture for a triple of linear forms. A later forum post claims an unconditional result. Verification of that full argument is pending."
+      },
+      "reading": {
+        "en": {
+          "statement": "Are there infinitely many primes $p$ for which $p-1$ is the unique positive integer $n$ satisfying $m_n=p$?\n\n> Are there infinitely many primes $p$ such that $p-1$ is the only $n$ for which $m_n=p$?",
+          "title": "Erdős Problem 456 on primes with a unique totient divisibility index",
+          "value": "Asks how often a prime occurs as the least totient divisibility input only at its own predecessor."
+        },
+        "zh": {
+          "statement": "是否有无穷多个素数 $p$，使得满足 $m_n=p$ 的正整数 $n$ 恰好只有 $p-1$？\n\n> Are there infinitely many primes $p$ such that $p-1$ is the only $n$ for which $m_n=p$?",
+          "title": "埃尔德什第 456 题：仅在其前驱处取得欧拉函数整除最小值的素数",
+          "value": "刻画有多少素数在作为欧拉函数整除的最小输入时，所对应的模数恰好只有该素数的前驱。"
+        }
+      }
+    }
+  }
 }
