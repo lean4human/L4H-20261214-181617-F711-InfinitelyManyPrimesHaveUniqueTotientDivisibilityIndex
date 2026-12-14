@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零模数无法整除任何正输入的正欧拉函数值，所以 m 零是空集下确界零，素数和素数前驱都不会为零。素数二的前驱是一，但最小输入是一。",
+      "clause": "infinite-primes-with-single-preimage",
+      "conclusion": "前驱必须实现最小输入等于该素数，所有使最小输入等于该素数的模数也必须等于前驱。满足这两个方向的素数构成无穷集合正是原题所问。",
+      "definitions": "m 是所有使给定模数整除欧拉函数值的正输入的自然数最小值。等式 m n = q 约束的是最小输入，前驱表达式 q - 1 在素数域中是正常的正整数减法。",
+      "dependencies": "冻结文件只导入 Mathlib，使用自然数素性、整除、欧拉函数、下确界和集合无穷性。后续显式带 Dickson 前提的声明及论坛计数主张属于文献证据。",
+      "hypotheses": "任意正模数的候选族由 Dirichlet 定理和素数的欧拉函数值保证非空。q 的素性是集合成员条件，冻结目标没有 Dickson 或对 q 的附加同余假设。",
+      "nonvacuity": "素数三给出一个成员。其欧拉函数值为二，只有模数一和二可能使三成为最小输入，其中模数一的最小输入是一，模数二的最小输入是三。",
+      "quantifiers": "外层 Infinite 作用于所有满足素性和前像条件的自然数构成的集合，给出无穷多个不同的素数。内层对每个自然数模数检查双向等价，零模数处双边均为假。",
+      "scope_and_credit": "原问来自 Paul Erdős 与 Ronald Graham 的专著。David Turturean 固定稿只在三条线性形式的 Dickson 条件下证明无穷性，论坛无条件主张的完整论证仍待核。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c0921cb4ab097814360f25c701c0c104700b61bb0887162f1b9577c5877885cd",
+  "repository": "lean4human/L4H-20261214-181617-F711-InfinitelyManyPrimesHaveUniqueTotientDivisibilityIndex",
+  "reviewer_operation": "site-review-zGzV0xWxboF3esSWLpGiVIhG6RK3BR8P9ewhseCs8As",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原书欧拉函数段第三问要求精确的单点前像及无限多个素数。稿件先定义最小输入，再明确每个正模数上的双向条件。Lean 的素性与双向条件共同定义集合，Infinite 给出肯定答案。其否定等价于该集合有限，完整回答同一问。",
+  "source_digest": "aa9944af297ec0c7cbe45a88a51502f3646fbe5a9a27b8ad7569c74b99b861df",
+  "target_id": "proposition"
+}

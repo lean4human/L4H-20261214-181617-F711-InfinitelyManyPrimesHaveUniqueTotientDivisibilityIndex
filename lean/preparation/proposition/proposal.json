@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Are there infinitely many primes $p$ for which $p-1$ is the unique positive integer $n$ satisfying $m_n=p$?\n\n> Are there infinitely many primes $p$ such that $p-1$ is the only $n$ for which $m_n=p$?\n\n## Source or original work\n\nPaul Erdős and Ronald L. Graham, Old and New Problems and Results in Combinatorial Number Theory, Monographies de L’Enseignement Mathématique 28 (1980). Printed p. 91, Section 9 (Miscellaneous Problems). Third question in the totient paragraph following the definition of the two minima.\n\n## Definitions and assumptions\n\nLet $n$ be a positive integer and let $\\varphi$ be Euler’s totient function. Write $m_n=\\min\\{m\\ge 1 : n\\mid\\varphi(m)\\}$. The uniqueness condition is $m_n=p\\iff n=p-1$ for every positive integer $n$. Dirichlet’s theorem supplies a prime $q\\equiv 1\\pmod n$, so the set defining $m_n$ is nonempty because $n\\mid\\varphi(q)$.",
+      "id": "infinite-primes-with-single-preimage",
+      "lean_fragment": "noncomputable def m (n : ℕ) : ℕ :=\n  sInf { k | 0 < k ∧ n ∣ totient k }\n\ndef wishpool_target_prop : Prop :=\n    { q | q.Prime ∧ ∀ n, m n = q ↔ n = q - 1 }.Infinite",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-75967bcfbbfae1bfd96a2477431febecf23dd91c",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether infinitely many primes have a preimage consisting solely of their predecessor under the least input map.",
+      "credit": "Paul Erdős and Ronald Graham posed the question in their monograph. David Turturean gave an affirmative result conditional on Dickson’s conjecture.",
+      "motivation": "The first input whose totient is divisible by a given modulus can serve several moduli. A prime may serve only its own predecessor.",
+      "statement": "Are there infinitely many primes $p$ for which $p-1$ is the unique positive integer $n$ satisfying $m_n=p$?\n\n> Are there infinitely many primes $p$ such that $p-1$ is the only $n$ for which $m_n=p$?",
+      "title": "Erdős Problem 456 on primes with a unique totient divisibility index"
+    },
+    "zh": {
+      "contribution": "命题询问是否有无穷多个素数，在欧拉函数整除最小输入所定义的映射中，其前像恰好只有它的前驱。",
+      "credit": "Paul Erdős 与 Ronald Graham 在专著中提出此问。David Turturean 在狄克森猜想的条件下给出肯定结果。",
+      "motivation": "一个输入可以同时是若干模数的欧拉函数整除最小输入。对素数而言，可以问它是否只对应自身的前驱。",
+      "statement": "是否有无穷多个素数 $p$，使得满足 $m_n=p$ 的正整数 $n$ 恰好只有 $p-1$？\n\n> Are there infinitely many primes $p$ such that $p-1$ is the only $n$ for which $m_n=p$?",
+      "title": "埃尔德什第 456 题：仅在其前驱处取得欧拉函数整除最小值的素数"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-181617-F711-InfinitelyManyPrimesHaveUniqueTotientDivisibilityIndex",
+  "review_scope": {
+    "boundary_cases": "零模数无法整除任何正输入的正欧拉函数值，所以 m 零是空集下确界零，素数和素数前驱都不会为零。素数二的前驱是一，但最小输入是一。",
+    "correspondence": {
+      "conclusion": "前驱必须实现最小输入等于该素数，所有使最小输入等于该素数的模数也必须等于前驱。满足这两个方向的素数构成无穷集合正是原题所问。",
+      "correspondence": "对任意素数 q，任何使最小输入为 q 的模数都整除 q 的前驱。对奇素数 q，前驱本身的最小输入是 q，因为此前每个正输入的欧拉函数值都小于 q 的前驱。唯一性还要求所有真因子模数的最小输入都不同于 q。按定义计算，素数三的前像只有二，素数二的前像为空。",
+      "definitions": "m 是所有使给定模数整除欧拉函数值的正输入的自然数最小值。等式 m n = q 约束的是最小输入，前驱表达式 q - 1 在素数域中是正常的正整数减法。",
+      "hypotheses": "任意正模数的候选族由 Dirichlet 定理和素数的欧拉函数值保证非空。q 的素性是集合成员条件，冻结目标没有 Dickson 或对 q 的附加同余假设。",
+      "reviewer": "site-review-zGzV0xWxboF3esSWLpGiVIhG6RK3BR8P9ewhseCs8As",
+      "scope": "原问来自 Paul Erdős 与 Ronald Graham 的专著。David Turturean 固定稿只在三条线性形式的 Dickson 条件下证明无穷性，论坛无条件主张的完整论证仍待核。",
+      "source_statement": "原书欧拉函数段第三问要求精确的单点前像及无限多个素数。稿件先定义最小输入，再明确每个正模数上的双向条件。Lean 的素性与双向条件共同定义集合，Infinite 给出肯定答案。其否定等价于该集合有限，完整回答同一问。"
+    },
+    "dependencies": "冻结文件只导入 Mathlib，使用自然数素性、整除、欧拉函数、下确界和集合无穷性。后续显式带 Dickson 前提的声明及论坛计数主张属于文献证据。",
+    "domains": "外层 Infinite 作用于所有满足素性和前像条件的自然数构成的集合，给出无穷多个不同的素数。内层对每个自然数模数检查双向等价，零模数处双边均为假。",
+    "nonvacuity": "素数三给出一个成员。其欧拉函数值为二，只有模数一和二可能使三成为最小输入，其中模数一的最小输入是一，模数二的最小输入是三。",
+    "preparer": "site-publication-75967bcfbbfae1bfd96a2477431febecf23dd91c",
+    "reviewer": "site-review-zGzV0xWxboF3esSWLpGiVIhG6RK3BR8P9ewhseCs8As",
+    "source_sha256": "aa9944af297ec0c7cbe45a88a51502f3646fbe5a9a27b8ad7569c74b99b861df",
+    "target_digest": "85b552746f8a0502421b51b094b319abeec8c87ac9ffdc091bbc1132633c43f5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Printed p. 91, Section 9 (Miscellaneous Problems). Third question in the totient paragraph following the definition of the two minima.",
+    "path": "README.md",
+    "prior_credit": "David Turturean’s fixed September 2026 manuscript gives an affirmative result under Dickson’s conjecture for a triple of linear forms. A later forum post claims an unconditional result. Verification of that full argument is pending.",
+    "revision": "75967bcfbbfae1bfd96a2477431febecf23dd91c",
+    "sha256": "aa9944af297ec0c7cbe45a88a51502f3646fbe5a9a27b8ad7569c74b99b861df"
+  },
+  "source_digest": "aa9944af297ec0c7cbe45a88a51502f3646fbe5a9a27b8ad7569c74b99b861df",
+  "sources": {
+    "README.md": {
+      "sha256": "aa9944af297ec0c7cbe45a88a51502f3646fbe5a9a27b8ad7569c74b99b861df"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Nat\n\nnoncomputable def m (n : ℕ) : ℕ :=\n  sInf { k | 0 < k ∧ n ∣ totient k }\n\ndef wishpool_target_prop : Prop :=\n    { q | q.Prime ∧ ∀ n, m n = q ↔ n = q - 1 }.Infinite\n",
+    "state": "preparing",
+    "target_digest": "85b552746f8a0502421b51b094b319abeec8c87ac9ffdc091bbc1132633c43f5"
+  },
+  "target_id": "proposition"
+}
