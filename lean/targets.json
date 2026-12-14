@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "85b552746f8a0502421b51b094b319abeec8c87ac9ffdc091bbc1132633c43f5",
       "source": {
-        "revision": "6851369815748087f030b698a979602af9a2bceb",
+        "revision": "75967bcfbbfae1bfd96a2477431febecf23dd91c",
         "path": "README.md",
-        "sha256": "f981c425825af649a4c3c7509f1f6d095c3c31f04b61694fcc5e703340ec7c6a",
+        "sha256": "aa9944af297ec0c7cbe45a88a51502f3646fbe5a9a27b8ad7569c74b99b861df",
         "authors": [
           "Paul Erdős",
           "Ronald L. Graham"
